@@ -819,7 +819,7 @@
   function _mapPromo(r) {
     return { id: r.id, code: r.code, name: r.name, months: r.months, price: Number(r.price),
              saleFrom: r.sale_from || null, saleTo: r.sale_to || null, newOnly: !!r.new_members_only,
-             maxInstallments: r.max_installments || 1, zetaArticle: r.zeta_article || '', active: !!r.active, note: r.note || '' };
+             maxInstallments: r.max_installments || 1, debitInstallments: r.debit_installments || 0, zetaArticle: r.zeta_article || '', active: !!r.active, note: r.note || '' };
   }
   /** Promos de cuota. Si la tabla no existe todavía (falta v12) devuelve []. */
   _sb.loadPromos = async function () {
@@ -829,7 +829,7 @@
   };
   _sb.savePromo = async function (p) {
     const row = { code: p.code, name: p.name, months: p.months, price: p.price, sale_from: p.saleFrom || null, sale_to: p.saleTo || null,
-                  new_members_only: !!p.newOnly, max_installments: p.maxInstallments || 1, zeta_article: p.zetaArticle || null,
+                  new_members_only: !!p.newOnly, max_installments: p.maxInstallments || 1, debit_installments: p.debitInstallments || 0, zeta_article: p.zetaArticle || null,
                   active: p.active !== false, note: p.note || null, updated_at: new Date().toISOString() };
     const q = p.id ? supabase.from('plan_promos').update(row).eq('id', p.id).select().single()
                    : supabase.from('plan_promos').insert(row).select().single();
@@ -890,6 +890,27 @@
     if (error) throw error.message || 'No se pudo guardar.';
     return _mapControl(data);
   };
+  /** Visitas de Pase Libre importadas del reporte de Urufitness (migración v14). null = falta la tabla. */
+  _sb.loadPLVisits = async function (fromIso, toIso) {
+    let q = supabase.from('pase_libre_visits').select('*').order('visited_at');
+    if (fromIso) q = q.gte('visit_date', fromIso);
+    if (toIso) q = q.lte('visit_date', toIso);
+    const { data, error } = await q;
+    if (error) { console.warn('[GRIND] pase_libre_visits:', error.message); return null; }
+    return (data || []).map(r => ({ id: r.id, visitedAt: r.visited_at, date: r.visit_date, ci: r.ci, name: r.name || '', center: r.center || '', origin: r.origin || '', file: r.source_file || '' }));
+  };
+  /** Guarda visitas; las que ya estaban (misma CI y hora) se ignoran. Devuelve cuántas eran nuevas. */
+  _sb.importPLVisits = async function (rows, fileName) {
+    const payload = rows.map(r => ({ visited_at: r.visitedAt, visit_date: r.date, ci: r.ci, name: r.name || null, center: r.center || null, origin: r.origin || null, source_file: fileName || null }));
+    let added = 0;
+    for (let i = 0; i < payload.length; i += 500) {
+      const { data, error } = await supabase.from('pase_libre_visits').upsert(payload.slice(i, i + 500), { onConflict: 'ci,visited_at', ignoreDuplicates: true }).select('id');
+      if (error) throw error.message || 'No se pudieron guardar las visitas.';
+      added += (data || []).length;
+    }
+    return added;
+  };
+
   /** Reservas entre dos fechas (para el reporte de Pase Libre). */
   _sb.loadBookingsRange = async function (fromIso, toIso) {
     const { data, error } = await supabase.from('bookings').select('*').gte('class_date', fromIso).lte('class_date', toIso);

@@ -467,6 +467,18 @@ footer{background:var(--ink2);padding:52px 52px 24px;border-top:1px solid var(--
 .age-side.l .age-n{text-align:right;}
 .age-lbl{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;color:var(--ash);white-space:nowrap;}
 @media (max-width:600px){.age-row{grid-template-columns:1fr 70px 1fr;gap:6px;}.age-lbl{font-size:12px;}}
+.pv-hero{border:1px solid var(--wire);background:var(--ink2);padding:26px 26px 22px;margin-bottom:14px;}
+.pv-hero .pv-lbl{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);}
+.pv-hero .pv-month{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;color:var(--paper);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+.pv-hero .pv-total{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:76px;line-height:1;color:var(--paper);margin-top:6px;}
+.pv-hero .pv-range{font-size:13px;color:var(--ash);margin-top:6px;}
+.pv-hero .pv-sub{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.6;}
+.pv-bar{display:flex;height:8px;margin-top:16px;background:var(--ink3);}
+.pv-bar span{display:block;height:100%;}
+.pv-tabs{display:flex;gap:0;margin-bottom:14px;border:1px solid var(--wire);width:max-content;max-width:100%;}
+.pv-tabs button{background:transparent;border:none;color:var(--dim);font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:10px 18px;cursor:pointer;}
+.pv-tabs button.on{background:var(--paper);color:var(--ink);}
+@media (max-width:600px){.pv-hero .pv-total{font-size:52px;}.pv-tabs button{padding:9px 10px;font-size:12px;letter-spacing:1px;}}
 .est-hero{border:1px solid var(--wire);background:var(--ink2);padding:22px 24px;margin-bottom:16px;display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;}
 .est-hero .eh-lbl{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);}
 .est-hero .eh-date{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--paper);margin-top:6px;}
@@ -485,7 +497,7 @@ footer{background:var(--ink2);padding:52px 52px 24px;border-top:1px solid var(--
 @media (max-width:600px){.promo-box .pb-pay{grid-template-columns:1fr;}}
 .fin-alert{background:rgba(200,149,58,.12);border:1px solid #c8953a;color:#f1d5a6;padding:14px 18px;margin-bottom:16px;font-size:13px;line-height:1.5;}
 .fin-alert a,.mand-alert a{cursor:pointer;text-decoration:underline;}
-.pr-row{display:grid;grid-template-columns:1.4fr .6fr .9fr 1fr 1fr .7fr 1fr;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--wire);}
+.pr-row{display:grid;grid-template-columns:1.4fr .6fr .9fr 1fr 1fr .7fr .7fr 1fr;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--wire);}
 .pr-row .field label{font-size:10px;}
 .pr-row.hidden-p{opacity:.5;}
 .pr-foot{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim);}
@@ -1417,6 +1429,7 @@ html{scroll-behavior:smooth;}
       <div class="a-sidebar-item" onclick="_g.showView('estado',this)"><span class="a-icon">◉</span> Estado de cobranza</div>
       <div class="a-sidebar-item" onclick="_g.showView('paselibre',this)"><span class="a-icon">◐</span> Pase Libre</div>
       <div class="a-sidebar-sec">Cobranza</div>
+      <div class="a-sidebar-item" onclick="_g.showView('prevision',this)"><span class="a-icon">↗</span> Previsión de ingresos</div>
       <div class="a-sidebar-item" onclick="_g.showView('facturacion',this)"><span class="a-icon">▤</span> Facturación</div>
       <div class="a-sidebar-item" onclick="_g.showView('debito',this)"><span class="a-icon">⇄</span> Débito automático</div>
       <div class="a-sidebar-item" onclick="_g.showView('conciliacion',this)"><span class="a-icon">≡</span> Conciliación</div>
@@ -1806,13 +1819,15 @@ html{scroll-behavior:smooth;}
       <!-- PASE LIBRE URUFITNESS -->
       <div class="a-view" id="view-paselibre">
         <div class="a-ph">
-          <div><div class="a-page-title">Pase Libre</div><div class="a-page-sub">Visitas de socios Urufitness y lo que se le factura</div></div>
+          <div><div class="a-page-title">Pase Libre</div><div class="a-page-sub" id="plSub">Visitas del reporte de Urufitness y lo que se le factura</div></div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <input type="month" id="plMonth" class="a-search" style="width:auto;" onchange="_g.loadPaseLibre()">
-            <button class="btn btn-white" style="font-size:11px;padding:10px 18px;" onclick="_g.exportPaseLibre()">↓ Excel</button>
+            <label class="btn btn-white" style="font-size:11px;padding:10px 18px;cursor:pointer;">↑ Importar reporte de visitas<input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="_g.plImport(this)"></label>
+            <button class="btn-ghost" style="font-size:11px;padding:10px 18px;" onclick="_g.exportPaseLibre()">↓ Excel</button>
           </div>
         </div>
         <div class="v-sum" id="plSum" style="border:1px solid var(--wire);margin-bottom:16px;"></div>
+        <div id="plWarn"></div>
         <div class="a-box">
           <div class="a-box-head"><div class="a-box-ttl">Visitas por socio</div><div style="font-size:11px;color:var(--dim);" id="plRule"></div></div>
           <div class="a-box-body" id="plBody"></div>
@@ -1824,6 +1839,21 @@ html{scroll-behavior:smooth;}
         <div class="a-box">
           <div class="a-box-head"><div class="a-box-ttl">Configuración Urufitness</div></div>
           <div class="a-box-body" id="plCfg"></div>
+        </div>
+      </div>
+
+      <!-- PREVISIÓN DE INGRESOS -->
+      <div class="a-view" id="view-prevision">
+        <div class="pv-hero" id="pvHero"></div>
+        <div class="pv-tabs" id="pvTabs"></div>
+        <div class="v-sum" id="pvSum" style="border:1px solid var(--wire);margin-bottom:16px;"></div>
+        <div class="a-box">
+          <div class="a-box-head"><div class="a-box-ttl">Qué entra y cuándo</div><div style="font-size:11px;color:var(--dim);">Fecha en que se espera ver la plata en el banco</div></div>
+          <div class="a-box-body" id="pvList"></div>
+        </div>
+        <div class="a-box">
+          <div class="a-box-head"><div class="a-box-ttl">Cómo se calcula</div></div>
+          <div class="a-box-body" id="pvHow"></div>
         </div>
       </div>
 
@@ -1917,7 +1947,7 @@ html{scroll-behavior:smooth;}
         <div class="field"><label>Finalización del contrato</label><input type="date" id="uContractFinish" oninput="this.dataset.auto=''"></div>
         <div id="uPromoBox" class="promo-box" style="grid-column:1/-1;display:none;"></div>
         <div class="field" style="grid-column:1/-1;"><label>Pagan por él <span style="color:var(--dim);font-weight:400;">(titulares que transfieren en su nombre, separados por coma)</span></label><input type="text" id="uPayers" placeholder="Ej: María Pozzi Revello"></div>
-        <div class="field" id="uMandateField" style="display:none;"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:22px;"><input type="checkbox" id="uMandate" style="width:14px;height:14px;"> <span>Mandato de débito activo</span></label></div>
+        <div class="field" id="uMandateField" style="display:none;"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:22px;"><input type="checkbox" id="uMandate" style="width:14px;height:14px;" onchange="_g.onPlanChange(false)"> <span>Mandato de débito activo</span></label></div>
         <div class="field" id="uMandateSinceField" style="display:none;"><label>Mandato activo desde</label><input type="date" id="uMandateSince"></div>
         <div class="field" id="uGnetField" style="display:none;"><label>ID en Gnet</label><input type="text" id="uGnetId" placeholder="Igual a la CI" oninput="_g.ciHint()">
           <div id="uGnetHint" style="font-size:11px;color:var(--dim);margin-top:5px;line-height:1.5;"></div></div>
@@ -2074,7 +2104,7 @@ html{scroll-behavior:smooth;}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-integration.js?v=13"></script>
+<script src="supabase-integration.js?v=15"></script>
 <script>
 (function () {
   'use strict';
@@ -2840,6 +2870,7 @@ html{scroll-behavior:smooth;}
     if (v === 'facturacion') openZetaView();
     if (v === 'paselibre') openPaseLibre();
     if (v === 'estado') openEstadoView();
+    if (v === 'prevision') openPrevision();
     if (v === 'dashboard') renderMemberCharts();
     if (v === 'ventas')    openSalesView();
     if (v === 'productos') openProductsView();
@@ -3366,7 +3397,9 @@ html{scroll-behavior:smooth;}
     const start = startEl.value, fin = promoFinish(start, pr.months);
     if (fromSelect || !finEl.value || finEl.dataset.auto === '1') { finEl.value = fin; finEl.dataset.auto = '1'; }
     const pay = document.getElementById('uPayment');
-    if (fromSelect && (!pay.value || pay.value === 'Débito Aut')) { pay.value = 'POS'; onPaymentChange(); }
+    const isDeb = pr.debitInstallments > 0;
+    if (fromSelect && isDeb && pay.value !== 'Débito Aut') { pay.value = 'Débito Aut'; onPaymentChange(); }
+    if (fromSelect && !isDeb && (!pay.value || pay.value === 'Débito Aut')) { pay.value = 'POS'; onPaymentChange(); }
     const pers = periodsFrom(start.slice(0,7), pr.months);
     const warns = [];
     if (pr.saleFrom && start < pr.saleFrom || pr.saleTo && start > pr.saleTo)
@@ -3376,21 +3409,25 @@ html{scroll-behavior:smooth;}
       const paid = (upPays || []).some(p => pr.saleFrom && p.period < pr.saleFrom.slice(0,7));
       if (prev || paid || (u.plan && u.plan !== pr.code && u.active && u.contractStart)) warns.push(`Es solo para socios nuevos y ${esc(u.name)} ya era socio${prev ? ' (' + prev + ')' : ''}.`);
     }
-    if (pay.value === 'Débito Aut') warns.push('La promo se paga junta: no va por débito automático. Elegí POS, transferencia o efectivo.');
+    if (!isDeb && pay.value === 'Débito Aut') warns.push(`${esc(pr.name)} se paga junto: no va por débito automático. Elegí POS, transferencia o efectivo, o pasalo a la versión en cuotas por débito.`);
+    if (isDeb && pay.value !== 'Débito Aut') warns.push(`${esc(pr.name)} se cobra por débito automático: la forma de pago tiene que ser Débito Aut.`);
+    if (isDeb && pay.value === 'Débito Aut' && !document.getElementById('uMandate').checked) warns.push('Falta marcar el mandato activo en Gnet: sin mandato el débito no lo cobra.');
+    const inst = isDeb ? splitAmount(pr.price, pr.debitInstallments) : null;
     if (finEl.value && finEl.value !== fin) warns.push(`La finalización no coincide con ${pr.months} meses desde el alta (sería ${fmtIsoDate(fin)}).`);
     const paidPers = (upPays || []).filter(p => pers.includes(p.period));
-    const alreadyPaid = paidPers.length === pers.length;
+    const alreadyPaid = isDeb ? (upPays || []).some(p => p.period === pers[0]) : paidPers.length === pers.length;
     const keep = {}; ['uPromoPay','uPromoMethod','uPromoInst','uPromoDate'].forEach(k => { const el = document.getElementById(k); if (el) keep[k] = el.type === 'checkbox' ? el.checked : el.value; });
-    const inst = Array.from({ length: pr.maxInstallments }, (_, i) => `<option value="${i+1}">${i+1} ${i ? 'cuotas' : 'pago'}</option>`).join('');
+    const instOpts = Array.from({ length: pr.maxInstallments }, (_, i) => `<option value="${i+1}">${i+1} ${i ? 'cuotas' : 'pago'}</option>`).join('');
     box.style.display = '';
-    box.innerHTML = `<b>${esc(pr.name)}</b> · ${pr.months} meses por <b>${esc(fmtMoney(pr.price))}</b> (${esc(fmtMoney(Math.round(pr.price / pr.months)))} por mes)${pr.maxInstallments > 1 ? ` · hasta ${pr.maxInstallments} cuotas con tarjeta de crédito` : ''}${pr.newOnly ? ' · solo socios nuevos' : ''}
+    box.innerHTML = `<b>${esc(pr.name)}</b> · ${pr.months} meses por <b>${esc(fmtMoney(pr.price))}</b> (${esc(fmtMoney(Math.round(pr.price / pr.months)))} por mes)${isDeb ? ` · <b>${pr.debitInstallments} cuotas por débito automático</b>` : pr.maxInstallments > 1 ? ` · hasta ${pr.maxInstallments} cuotas con tarjeta de crédito` : ''}${pr.newOnly ? ' · solo socios nuevos' : ''}
+      ${isDeb ? `<div>Gnet cobra ${pers.slice(0, pr.debitInstallments).map((k, j) => `<b>${esc(fmtMonthShort(k))}</b> ${esc(fmtMoney(inst[j]))}`).join(' · ')}, en el lote de cada mes.</div>` : ''}
       <div>Cubre <b>${pers.map(fmtMonthShort).join(' + ')}</b> · contrato del ${esc(fmtIsoDate(start))} al <b>${esc(fmtIsoDate(fin))}</b>. Al vencer aparece en el Dashboard para renovarlo a un plan normal.</div>
       ${warns.map(w => `<div class="pb-warn">⚠ ${w}</div>`).join('')}
-      ${alreadyPaid ? `<div style="margin-top:8px;color:var(--green);">✓ Ya tiene registrado el pago de ${pers.map(fmtMonthShort).join(' + ')}.</div>` : `
-      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:10px;"><input type="checkbox" id="uPromoPay" ${editUid ? '' : 'checked'} style="width:14px;height:14px;" onchange="document.getElementById('uPromoPayRow').style.display=this.checked?'':'none'"> <span>Registrar el pago de ${esc(fmtMoney(pr.price))} ahora</span></label>
-      <div class="pb-pay" id="uPromoPayRow" style="${editUid ? 'display:none;' : ''}">
-        <div class="field"><label>Medio</label><select id="uPromoMethod"><option>POS Crédito</option><option>POS Débito</option><option>Transferencia</option><option>Efectivo</option></select></div>
-        <div class="field"><label>Cuotas tarjeta</label><select id="uPromoInst">${inst}</select></div>
+      ${alreadyPaid ? `<div style="margin-top:8px;color:var(--green);">✓ Ya tiene registrado el pago de ${(isDeb ? pers.slice(0, 1) : pers).map(fmtMonthShort).join(' + ')}.</div>` : `
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:10px;"><input type="checkbox" id="uPromoPay" ${editUid || isDeb ? '' : 'checked'} style="width:14px;height:14px;" onchange="document.getElementById('uPromoPayRow').style.display=this.checked?'':'none'"> <span>${isDeb ? `La 1ª cuota (${esc(fmtMoney(inst[0]))}) la paga ahora, no por débito` : `Registrar el pago de ${esc(fmtMoney(pr.price))} ahora`}</span></label>
+      <div class="pb-pay" id="uPromoPayRow" style="${editUid || isDeb ? 'display:none;' : ''}">
+        <div class="field"><label>Medio</label><select id="uPromoMethod">${isDeb ? '<option>Transferencia</option><option>Efectivo</option><option>POS Débito</option><option>POS Crédito</option>' : '<option>POS Crédito</option><option>POS Débito</option><option>Transferencia</option><option>Efectivo</option>'}</select></div>
+        <div class="field"${isDeb ? ' style="display:none;"' : ''}><label>Cuotas tarjeta</label><select id="uPromoInst">${instOpts}</select></div>
         <div class="field"><label>Fecha de pago</label><input type="date" id="uPromoDate" value="${esc(todayIso())}"></div>
       </div>`}`;
     Object.entries(keep).forEach(([k, v]) => { const el = document.getElementById(k); if (!el) return; if (el.type === 'checkbox') el.checked = v; else if (v !== '' && [...(el.options || [{ value: v }])].some(o => o.value === v)) el.value = v; });
@@ -3445,14 +3482,16 @@ html{scroll-behavior:smooth;}
     if (promo) {
       onPlanChange(false);
       if (!details.contractStart) { showErr('userErr', 'Falta la fecha de alta del contrato.'); return; }
-      if (details.paymentMethod === 'Débito Aut') { showErr('userErr', `${promo.name} se paga junto: elegí POS, transferencia o efectivo como forma de pago.`); return; }
+      if (!(promo.debitInstallments > 0) && details.paymentMethod === 'Débito Aut') { showErr('userErr', `${promo.name} se paga junto: elegí POS, transferencia o efectivo como forma de pago.`); return; }
+      if (promo.debitInstallments > 0 && details.paymentMethod !== 'Débito Aut') { showErr('userErr', `${promo.name} se cobra por débito automático: elegí Débito Aut como forma de pago.`); return; }
       const w = document.getElementById('uPromoBox').dataset.warns;
       if (w && !confirm(`Atención con ${promo.name}:\n\n${w}\n\n¿Guardar igual?`)) return;
       const chk = document.getElementById('uPromoPay');
       if (chk && chk.checked) {
         const m = document.getElementById('uPromoMethod').value, n = Number(document.getElementById('uPromoInst').value) || 1, d = document.getElementById('uPromoDate').value || todayIso();
-        promoPay = { method: m, paidAt: d, pers: periodsFrom(details.contractStart.slice(0,7), promo.months),
-          note: `${promo.name} · ${promo.months} meses ${fmtMoney(promo.price)}` + (m === 'POS Crédito' && n > 1 ? ` · ${n} cuotas tarjeta` : '') };
+        const isDebP = promo.debitInstallments > 0;
+        promoPay = { method: m, paidAt: d, pers: periodsFrom(details.contractStart.slice(0,7), isDebP ? 1 : promo.months), amount: isDebP ? splitAmount(promo.price, promo.debitInstallments)[0] : promo.price,
+          note: isDebP ? `${promo.name} · cuota 1 de ${promo.debitInstallments}` : `${promo.name} · ${promo.months} meses ${fmtMoney(promo.price)}` + (m === 'POS Crédito' && n > 1 ? ` · ${n} cuotas tarjeta` : '') };
       }
     }
     const afterSave = async uid => {
@@ -3463,8 +3502,8 @@ html{scroll-behavior:smooth;}
         const prev = (await window._sb.loadPayments()).filter(p => p.profileId === uid);
         const todo = promoPay.pers.filter(k => !prev.some(p => p.period === k));
         if (todo.length === promoPay.pers.length) {
-          await window._sb.addPayments(splitAmount(promo.price, todo.length).map((a, j) => ({ profileId: uid, period: todo[j], amount: a, method: promoPay.method, paidAt: promoPay.paidAt, note: promoPay.note })));
-          showToast('Pago registrado', `${promo.name} · ${todo.map(fmtMonthShort).join(' + ')} · ${fmtMoney(promo.price)}`);
+          await window._sb.addPayments(splitAmount(promoPay.amount, todo.length).map((a, j) => ({ profileId: uid, period: todo[j], amount: a, method: promoPay.method, paidAt: promoPay.paidAt, note: promoPay.note })));
+          showToast('Pago registrado', `${promo.name} · ${todo.map(fmtMonthShort).join(' + ')} · ${fmtMoney(promoPay.amount)}`);
         } else showToast('No se registró el pago', 'Ya hay pagos en esos meses: revisalo en Pagos');
       }
     };
@@ -3523,6 +3562,7 @@ html{scroll-behavior:smooth;}
     document.getElementById('uMandateSinceField').style.display = isDeb ? '' : 'none';
     const gf = document.getElementById('uGnetField'); if (gf) gf.style.display = isDeb ? '' : 'none';
     ciHint();
+    if (document.getElementById('uPromoBox')?.innerHTML) onPlanChange(false);
   }
   function ciHint() {
     const ci = document.getElementById('uCI').value, g = document.getElementById('uGnetId').value.trim();
@@ -3935,11 +3975,12 @@ html{scroll-behavior:smooth;}
         <div class="field"><label>Se vende desde</label><input type="date" id="prf${i}" value="${esc(pr.saleFrom||'')}"></div>
         <div class="field"><label>Hasta</label><input type="date" id="prt${i}" value="${esc(pr.saleTo||'')}"></div>
         <div class="field"><label>Cuotas tarj.</label><input type="number" min="1" max="12" id="pri${i}" value="${pr.maxInstallments}"></div>
+        <div class="field"><label title="0 = se paga junto">Cuotas débito</label><input type="number" min="0" max="24" id="prd${i}" value="${pr.debitInstallments || 0}"></div>
         <div class="field"><label>Artículo Zeta</label><input type="text" id="prz${i}" value="${esc(pr.zetaArticle||'')}"></div>
         <div class="pr-foot">
           ${pr.id ? `<span>Código <b style="color:var(--paper);">${esc(pr.code)}</b></span>` : `<span class="field" style="margin:0;"><input type="text" id="prc${i}" placeholder="Código (ej. Invierno)" style="width:170px;"></span>`}
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="prnew${i}" ${pr.newOnly?'checked':''}> Solo socios nuevos</label>
-          <span>${pr.months ? esc(fmtMoney(Math.round(pr.price / pr.months))) + ' por mes' : ''}</span>
+          <span>${pr.debitInstallments > 0 ? `${pr.debitInstallments} cuotas por débito de ${esc(fmtMoney(splitAmount(pr.price, pr.debitInstallments)[0]))}` : pr.months ? esc(fmtMoney(Math.round(pr.price / pr.months))) + ' por mes, se paga junto' : ''}</span>
           <span class="c-tag ${vig?'ok':'warn'}">${pr.active ? (vig ? 'A la venta' : 'Fuera de fecha') : 'Oculta'}</span>
           ${pr.id ? `<span>${now} activo${now===1?'':'s'} con el plan · ${came} entraron con la promo · ${renewed} renovaron</span>` : ''}
           <span style="margin-left:auto;display:flex;gap:6px;">
@@ -3949,12 +3990,12 @@ html{scroll-behavior:smooth;}
         </div>
       </div>`; }).join('') || '<div style="font-size:12px;color:var(--dim);">Sin promociones.</div>');
   }
-  function addPromoRow() { promos.push({ id: null, code: '', name: '', months: 3, price: 0, saleFrom: todayIso(), saleTo: '', newOnly: true, maxInstallments: 1, zetaArticle: '', active: true }); renderPromoList(); }
+  function addPromoRow() { promos.push({ id: null, code: '', name: '', months: 3, price: 0, saleFrom: todayIso(), saleTo: '', newOnly: true, maxInstallments: 1, debitInstallments: 0, zetaArticle: '', active: true }); renderPromoList(); }
   function cancelPromoRow(i) { promos.splice(i, 1); renderPromoList(); }
   async function savePromoRow(i) {
     const pr = promos[i], v = k => document.getElementById(k + i);
     const row = { ...pr, name: v('prn').value.trim(), months: Number(v('prm').value), price: Number(v('prp').value), saleFrom: v('prf').value || null,
-      saleTo: v('prt').value || null, maxInstallments: Number(v('pri').value) || 1, zetaArticle: v('prz').value.trim(), newOnly: v('prnew').checked };
+      saleTo: v('prt').value || null, maxInstallments: Number(v('pri').value) || 1, debitInstallments: Number(v('prd').value) || 0, zetaArticle: v('prz').value.trim(), newOnly: v('prnew').checked };
     if (!pr.id) row.code = (v('prc').value || row.name.replace(/^plan\s+/i, '')).trim();
     if (!row.name || !row.code) return showToast('Falta el nombre o el código', '');
     if (BASE_PLANS.includes(row.code) || promos.some((x, j) => j !== i && x.code === row.code)) return showToast('Código repetido', row.code);
@@ -4371,8 +4412,10 @@ html{scroll-behavior:smooth;}
   const PLAN_PRICES = { 'Anual': 2560, 'Semestral': 2880, 'Mensual': 3200, 'Flex': 3200 };
   const BASE_PLANS = ['Mensual', 'Semestral', 'Anual'];
   /* Planes promocionales (tabla plan_promos, migración v12). Si todavía no existe, queda Plan Verano por defecto. */
-  let promos = [{ id: null, code: 'Verano', name: 'Plan Verano', months: 3, price: 6400, saleFrom: '2026-12-01', saleTo: '2026-12-31',
-                  newOnly: true, maxInstallments: 3, zetaArticle: 'CUOTA-VERANO', active: true, note: '' }];
+  let promos = [{ id: null, code: 'Verano', name: 'Plan Verano 1 cuota', months: 3, price: 6400, saleFrom: '2026-12-01', saleTo: '2026-12-31',
+                  newOnly: true, maxInstallments: 3, debitInstallments: 0, zetaArticle: 'CUOTA-VERANO', active: true, note: '' },
+                { id: null, code: 'VeranoDeb', name: 'Plan Verano Débito 3 cuotas', months: 3, price: 6400, saleFrom: '2026-12-01', saleTo: '2026-12-31',
+                  newOnly: true, maxInstallments: 1, debitInstallments: 3, zetaArticle: 'CUOTA-VERANO', active: true, note: '' }];
   let promosLoaded = false;
   async function loadPromos() {
     try { const l = await window._sb.loadPromos(); if (l.length) promos = l; promosLoaded = true; } catch (_) {}
@@ -4386,6 +4429,20 @@ html{scroll-behavior:smooth;}
   function splitAmount(total, n) { const c = Math.round(total * 100), b = Math.floor(c / n), out = Array(n).fill(b / 100);
     out[n - 1] = (c - b * (n - 1)) / 100; return out; }
   const promoFinish = (startIso, months) => isoShift(addMonthsIso(startIso, months), -1);
+  /* Promo cobrada por débito en cuotas: meses que cubre y monto de cada cuota */
+  function promoSchedule(u, pr) {
+    pr = pr || promoOf(u.plan); if (!pr || !(pr.debitInstallments > 0)) return null;
+    const start = (u.contractStart || u.mandateSince || todayIso()).slice(0,7);
+    return { pers: periodsFrom(start, pr.debitInstallments), inst: splitAmount(pr.price, pr.debitInstallments) };
+  }
+  /* Lo que falta cobrar de la cuota de un mes (cuota menos lo ya pagado de ese mes) */
+  function promoDue(u, k, pays) {
+    const sc = promoSchedule(u); if (!sc) return 0;
+    const j = sc.pers.indexOf(k); if (j < 0) return 0;
+    const paidAmt = (pays || []).filter(p => p.profileId === u.id && p.period === k).reduce((a, p) => a + p.amount, 0);
+    const rest = Math.round((sc.inst[j] - paidAmt) * 100) / 100;
+    return rest > 0.5 ? rest : 0;
+  }
   let dPayments = [], dBatches = [], dProposal = [], dExcluded = [];
   const ciDigits = ci => String(ci || '').replace(/\D/g, '');
   /* CI uruguaya: último dígito verificador (pesos 2-9-8-7-6-3-4). null = vacía. */
@@ -4443,6 +4500,24 @@ html{scroll-behavior:smooth;}
         if (!u.gnetId && ciValid(u.ci) === false) return ex(`CI ${u.ci} con dígito verificador inválido: corregila, o cargá el ID de Gnet si el mandato quedó así`);
         if (!u.mandateActive) return ex('Falta mandato activo en Gnet');
         { const pr = promoOf(u.plan);
+          if (pr && pr.debitInstallments > 0) {
+            if (u.contractEnd && u.contractEnd < P+'-01') return ex('Baja comunicada ' + fmtIsoDate(u.contractEnd));
+            const sc = promoSchedule(u, pr);
+            const inB = new Set(openItems.filter(i => i.profileId === u.id).flatMap(i => i.periods));
+            const due = sc.pers.filter(k => k <= P && !inB.has(k) && promoDue(u, k, dPayments) > 0);
+            if (!due.length) {
+              const bi = openItems.find(i => i.profileId === u.id && i.periods.includes(P));
+              if (bi) return ex(`Ya está en el lote del ${fmtIsoDate(bi.chargeDate)} (${bi.result.toLowerCase()})`);
+              return ex(sc.pers.every(k => k <= P) ? `${pr.name}: las ${pr.debitInstallments} cuotas ya están cobradas` : `${pr.name}: nada pendiente hasta ${fmtMonthLong(P).toLowerCase()}`);
+            }
+            const amt = Math.round(due.reduce((a, k) => a + promoDue(u, k, dPayments), 0) * 100) / 100;
+            const full = due.reduce((a, k) => a + sc.inst[sc.pers.indexOf(k)], 0);
+            const notes = [`${pr.name} · cuota ${due.map(k => sc.pers.indexOf(k) + 1).join(' y ')} de ${pr.debitInstallments}`];
+            if (Math.abs(full - amt) > 0.5) notes.push(`saldo: ya pagó ${fmtMoney(Math.round((full - amt) * 100) / 100)} de esa cuota`);
+            if (u.gnetId && gKey(u.gnetId) !== ciDigits(u.ci)) notes.push('ID de Gnet cargado a mano');
+            dProposal.push({ u, ci, periods: due, perMonth: Math.round(amt / due.length * 100) / 100, amount: amt, on: true, notes: notes.join(' · ') });
+            return;
+          }
           if (pr) return ex(u.contractFinish && u.contractFinish >= P + '-01' ? `${pr.name} prepago hasta ${fmtIsoDate(u.contractFinish)}` : `${pr.name} vencido: pasalo a un plan normal antes de cobrarle`); }
         if (u.contractEnd && u.contractEnd < P+'-01') return ex('Baja comunicada ' + fmtIsoDate(u.contractEnd));
         // Meses a cobrar: desde la activación del mandato (y alta de contrato) hasta el mes del cobro
@@ -4778,9 +4853,11 @@ html{scroll-behavior:smooth;}
     document.getElementById('payErr').style.display = 'none';
     const pr = u ? promoOf(u.plan) : null;
     document.getElementById('pPeriod').value = pr && u.contractStart ? u.contractStart.slice(0,7) : todayIso().slice(0,7);
-    document.getElementById('pMonths').value = pr ? String(pr.months) : '1';
-    document.getElementById('pAmount').value = pr ? pr.price : (u ? (PLAN_PRICES[u.plan] || '') : '');
-    document.getElementById('pMethod').value = pr ? 'POS Crédito' : (u && u.paymentMethod && u.paymentMethod !== 'Débito Aut' ? (u.paymentMethod === 'POS' ? 'POS Crédito' : u.paymentMethod) : 'Transferencia');
+    const sc = u && pr && pr.debitInstallments > 0 ? promoSchedule(u, pr) : null;
+    if (sc) { const k = sc.pers.find(x => promoDue(u, x, dPayments) > 0) || sc.pers[0]; document.getElementById('pPeriod').value = k; }
+    document.getElementById('pMonths').value = pr && !sc ? String(pr.months) : '1';
+    document.getElementById('pAmount').value = sc ? (promoDue(u, document.getElementById('pPeriod').value, dPayments) || sc.inst[0]) : pr ? pr.price : (u ? (PLAN_PRICES[u.plan] || '') : '');
+    document.getElementById('pMethod').value = sc ? 'Transferencia' : pr ? 'POS Crédito' : (u && u.paymentMethod && u.paymentMethod !== 'Débito Aut' ? (u.paymentMethod === 'POS' ? 'POS Crédito' : u.paymentMethod) : 'Transferencia');
     document.getElementById('pDate').value = todayIso();
     document.getElementById('pNote').value = '';
     document.getElementById('payList').innerHTML = '<div style="font-size:12px;color:var(--dim);">Cargando…</div>';
@@ -5102,79 +5179,84 @@ html{scroll-behavior:smooth;}
     el.innerHTML = `<div class="mand-alert" style="font-size:13px;">No se pudo leer ${what}. ¿Corriste la migración <b>v13</b> en Supabase?</div>`;
   }
 
-  /* ══ PASE LIBRE URUFITNESS ═══════════════════════════════════════ */
-  let plData = null;
+  /* ══ PASE LIBRE URUFITNESS: visitas del reporte que manda Urufitness ══ */
+  let plData = null, plAll = null, plLast = null;
+  const mvdDate = iso => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Montevideo' });
+  const titleCase = t => String(t || '').trim().replace(/\s+/g, ' ').toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+  const plUserByCi = ci => { const d = ciDigits(ci); return d ? users.find(u => ciDigits(u.ci) === d) || null : null; };
   async function openPaseLibre() {
     const inp = document.getElementById('plMonth');
     if (inp && !inp.value) inp.value = todayIso().slice(0,7);
     await loadAppSettings(true);
     await loadPaseLibre();
   }
-  /* Visitas de Pase Libre en un rango: presentes cuentan; reservas sin marcar se muestran aparte */
-  function plCalc(bookings, M) {
-    const cfg = urufCfg(), today = todayIso();
-    const plIds = new Set(users.filter(u => u.paseLibre).map(u => u.id));
-    const rows = {};
-    bookings.filter(b => b.classDate.slice(0,7) === M && b.userId && (plIds.has(b.userId) || /pase\s*libre|urufit/i.test(b.plan || ''))).forEach(b => {
-      const r = rows[b.userId] || (rows[b.userId] = { userId: b.userId, name: (users.find(u => u.id === b.userId) || {}).name || b.name, present: 0, absent: 0, open: 0, dates: [] });
-      if (b.status === 'present') { r.present++; r.dates.push(b.classDate); }
-      else if (b.status === 'absent') r.absent++;
-      else if (b.classDate <= today) r.open++;
+  /* Visitas por persona en un mes: cada check-in del reporte es una visita; tope por socio */
+  function plCalcV(visits, M) {
+    const cfg = urufCfg(), rows = {};
+    (visits || []).filter(v => v.date.slice(0,7) === M).forEach(v => {
+      const k = ciDigits(v.ci);
+      const r = rows[k] || (rows[k] = { ci: k, name: titleCase(v.name), visits: 0, last: '', u: plUserByCi(k) });
+      r.visits++; if (v.date > r.last) r.last = v.date;
     });
-    const list = Object.values(rows).map(r => ({ ...r, billable: Math.min(r.present, cfg.max_visits), amount: Math.min(r.present, cfg.max_visits) * cfg.price_per_visit }))
-      .sort((a, b) => b.present - a.present || a.name.localeCompare(b.name, 'es'));
-    const tot = k => list.reduce((s, r) => s + r[k], 0);
-    return { M, list, present: tot('present'), open: tot('open'), billable: tot('billable'), amount: tot('amount') };
+    const list = Object.values(rows).map(r => ({ ...r, billable: Math.min(r.visits, cfg.max_visits), amount: Math.min(r.visits, cfg.max_visits) * cfg.price_per_visit }))
+      .sort((a, b) => b.visits - a.visits || a.name.localeCompare(b.name, 'es'));
+    const tot = k => list.reduce((x, r) => x + r[k], 0);
+    return { M, list, visits: tot('visits'), billable: tot('billable'), amount: tot('amount') };
   }
   async function loadPaseLibre() {
     const body = document.getElementById('plBody'); if (!body) return;
     const M = document.getElementById('plMonth').value || todayIso().slice(0,7);
     body.innerHTML = '<div style="font-size:12px;color:var(--dim);padding:14px 0;">Cargando…</div>';
-    const months = []; { let [y, m] = M.split('-').map(Number); for (let i = 0; i < 6; i++) { months.unshift(y + '-' + String(m).padStart(2,'0')); m--; if (m < 1) { m = 12; y--; } } }
-    let bk;
-    try { bk = await window._sb.loadBookingsRange(months[0] + '-01', lastDayOfMonth(M + '-01')); }
-    catch (e) { body.innerHTML = `<div class="mand-alert" style="font-size:13px;">No se pudieron leer las reservas: ${esc(String(e))}</div>`; return; }
-    const cfg = urufCfg(), liq = urufLiq();
-    plData = plCalc(bk, M); plData.bookings = bk.filter(b => b.classDate.slice(0,7) === M);
+    const months = []; for (let i = 5; i >= 0; i--) months.push(addMonthsK(M, -i));
+    const [vis, latest] = await Promise.all([window._sb.loadPLVisits(months[0] + '-01', lastDayOfMonth(M + '-01')), window._sb.loadPLVisits(addMonthsK(todayIso().slice(0,7), -3) + '-01', null)]);
+    if (vis === null) { body.innerHTML = `<div class="mand-alert" style="font-size:13px;">No se pudieron leer las visitas. ¿Corriste la migración <b>v14</b> en Supabase?</div>`; return; }
+    plAll = vis; plLast = [...(latest || []), ...vis].reduce((m, v) => v.date > m ? v.date : m, '') || null;
+    const cfg = urufCfg(), liq = urufLiq(), L = liq[M];
+    plData = plCalcV(vis, M);
     const actPL = users.filter(u => u.role !== 'admin' && u.active && u.paseLibre).length;
-    const L = liq[M];
+    const missing = plData.list.filter(r => !r.u), noTag = plData.list.filter(r => r.u && !r.u.paseLibre);
+    document.getElementById('plSub').textContent = plLast ? `Visitas del reporte de Urufitness · datos hasta el ${fmtIsoDate(plLast)}` : 'Todavía no se importó ningún reporte de visitas de Urufitness';
     document.getElementById('plRule').textContent = `${fmtMoney(cfg.price_per_visit)} por visita · tope ${cfg.max_visits} visitas por socio al mes`;
     document.getElementById('plSum').innerHTML =
-      `<div><div class="m-lbl">Socios Pase Libre activos</div><div class="m-val">${actPL}</div></div>` +
-      `<div><div class="m-lbl">Vinieron en ${esc(MESES[+M.slice(5)-1])}</div><div class="m-val">${plData.list.filter(r => r.present).length}</div></div>` +
-      `<div><div class="m-lbl">Visitas (presentes)</div><div class="m-val">${plData.present}${plData.open ? `<span style="font-size:13px;color:#c8953a;"> +${plData.open} sin marcar</span>` : ''}</div></div>` +
-      `<div><div class="m-lbl">A facturar a Urufitness</div><div class="m-val">${esc(fmtMoney(plData.amount))}<span style="font-size:13px;color:var(--dim);"> · ${plData.billable} visitas</span></div></div>` +
+      `<div><div class="m-lbl">Socios Pase Libre en el sistema</div><div class="m-val">${actPL}</div></div>` +
+      `<div><div class="m-lbl">Vinieron en ${esc(MESES[+M.slice(5)-1])}</div><div class="m-val">${plData.list.length}</div></div>` +
+      `<div><div class="m-lbl">Visitas</div><div class="m-val">${plData.visits}</div></div>` +
+      `<div><div class="m-lbl">A cobrarle a Urufitness</div><div class="m-val">${esc(fmtMoney(plData.amount))}<span style="font-size:13px;color:var(--dim);"> · ${plData.billable} visitas</span></div></div>` +
       `<div><div class="m-lbl">Pagado por Urufitness</div><div class="m-val" style="color:${L ? 'var(--green)' : 'var(--dim)'};">${L ? esc(fmtMoney(L.monto)) : '—'}${L ? `<span style="font-size:12px;color:var(--dim);"> · ${esc(fmtIsoDate(L.fecha))}</span>` : ''}</div></div>`;
+    document.getElementById('plWarn').innerHTML =
+      (missing.length ? `<div class="fin-alert"><b>${missing.length} ${missing.length === 1 ? 'persona del reporte no está' : 'personas del reporte no están'} en el sistema:</b> ${missing.map(r => esc(r.name)).join(', ')}.
+        <div style="margin-top:8px;"><button class="btn-sm" onclick="_g.plRegisterAll()">Registrarlos como socios Pase Libre</button></div></div>` : '') +
+      (noTag.length ? `<div class="fin-alert"><b>Vinieron por Urufitness pero en su ficha no tienen la etiqueta Pase Libre:</b> ${noTag.map(r => esc(r.u.name)).join(', ')}. Usá "Marcar Pase Libre" en la tabla, o revisá si pagan la cuota además.</div>` : '');
     body.innerHTML = plData.list.length ? `
-      <table class="d-table k-table"><thead><tr><th>Socio</th><th style="text-align:right;">Presentes</th><th style="text-align:right;">Sin marcar</th><th style="text-align:right;">Ausentes</th><th style="text-align:right;">Se facturan</th><th style="text-align:right;">Importe</th></tr></thead><tbody>
+      <table class="d-table k-table est-t"><thead><tr><th>Persona</th><th>En el sistema</th><th style="text-align:right;">Visitas</th><th>Última</th><th style="text-align:right;">Se cobran</th><th style="text-align:right;">Importe</th></tr></thead><tbody>
       ${plData.list.map(r => `<tr>
-        <td class="tdn">${esc(r.name)}${r.present > cfg.max_visits ? ` <span class="c-tag warn" title="Pasó el tope">+${r.present - cfg.max_visits} sobre el tope</span>` : ''}</td>
-        <td data-l="Presentes" style="text-align:right;">${r.present}</td>
-        <td data-l="Sin marcar" style="text-align:right;color:${r.open ? '#c8953a' : 'var(--dim)'};">${r.open || '—'}</td>
-        <td data-l="Ausentes" style="text-align:right;color:var(--dim);">${r.absent || '—'}</td>
-        <td data-l="Se facturan" style="text-align:right;">${r.billable}</td>
+        <td class="tdn">${esc(r.u ? r.u.name : r.name)} <span style="font-size:11px;color:var(--dim);">CI ${esc(r.ci)}</span>${r.visits > cfg.max_visits ? ` <span class="c-tag warn" title="Pasó el tope">+${r.visits - cfg.max_visits} sobre el tope</span>` : ''}</td>
+        <td data-l="En el sistema" style="font-size:12px;">${!r.u ? `<button class="btn-sm" onclick="_g.plRegister('${esc(r.ci)}')">Registrar</button>`
+          : !r.u.paseLibre ? `<span class="c-tag warn">Sin etiqueta</span> <button class="btn-sm" onclick="_g.plMarkTag('${r.u.id}')">Marcar Pase Libre</button>`
+          : `<span style="color:var(--green);">✓ Pase Libre</span>${!r.u.active ? ' <span class="c-tag bad">Inactivo</span>' : ''}`}</td>
+        <td data-l="Visitas" style="text-align:right;">${r.visits}</td>
+        <td data-l="Última" style="font-size:12px;color:var(--dim);">${esc(fmtIsoDate(r.last))}</td>
+        <td data-l="Se cobran" style="text-align:right;">${r.billable}</td>
         <td data-l="Importe" style="text-align:right;white-space:nowrap;">${esc(fmtMoney(r.amount))}</td></tr>`).join('')}
-      <tr style="font-weight:700;"><td>Total</td><td style="text-align:right;">${plData.present}</td><td style="text-align:right;">${plData.open || '—'}</td><td></td><td style="text-align:right;">${plData.billable}</td><td style="text-align:right;">${esc(fmtMoney(plData.amount))}</td></tr>
-      </tbody></table>
-      ${plData.open ? `<div style="font-size:11px;color:#c8953a;margin-top:10px;">Hay ${plData.open} reservas pasadas sin marcar presente/ausente: marcalas en Asistencia para que cuenten.</div>` : ''}`
-      : `<div style="font-size:12px;color:var(--dim);padding:10px 0;">Ningún socio de Pase Libre vino en ${esc(mesAnio(M))}.</div>`;
-    // Historia 6 meses
+      <tr style="font-weight:700;"><td>Total</td><td></td><td style="text-align:right;">${plData.visits}</td><td></td><td style="text-align:right;">${plData.billable}</td><td style="text-align:right;">${esc(fmtMoney(plData.amount))}</td></tr>
+      </tbody></table>`
+      : `<div style="font-size:12px;color:var(--dim);padding:10px 0;">No hay visitas importadas de ${esc(mesAnio(M))}. Bajá el reporte de visitas de Urufitness y subilo con "↑ Importar reporte de visitas".</div>`;
     document.getElementById('plHist').innerHTML = `
-      <table class="d-table k-table"><thead><tr><th>Mes</th><th style="text-align:right;">Visitas</th><th style="text-align:right;">Se facturan</th><th style="text-align:right;">Calculado</th><th>Pagó Urufitness</th><th style="text-align:right;">Diferencia</th></tr></thead><tbody>
-      ${months.slice().reverse().map(k => { const c = plCalc(bk, k), l = liq[k], d = l ? l.monto - c.amount : null;
-        return `<tr><td class="tdn">${esc(mesAnio(k))}</td><td data-l="Visitas" style="text-align:right;">${c.present}</td><td data-l="Se facturan" style="text-align:right;">${c.billable}</td>
+      <table class="d-table k-table"><thead><tr><th>Mes</th><th style="text-align:right;">Visitas</th><th style="text-align:right;">Se cobran</th><th style="text-align:right;">Calculado</th><th>Pagó Urufitness</th><th style="text-align:right;">Diferencia</th></tr></thead><tbody>
+      ${months.slice().reverse().map(k => { const c = plCalcV(vis, k), l = liq[k], d = l ? l.monto - c.amount : null;
+        return `<tr><td class="tdn">${esc(mesAnio(k))}</td><td data-l="Visitas" style="text-align:right;">${c.visits}</td><td data-l="Se cobran" style="text-align:right;">${c.billable}</td>
           <td data-l="Calculado" style="text-align:right;white-space:nowrap;">${esc(fmtMoney(c.amount))}</td>
           <td data-l="Pagó" style="font-size:12px;">${l ? `${esc(fmtMoney(l.monto))} <span style="color:var(--dim);">el ${esc(fmtIsoDate(l.fecha))}${l.visitas ? ' · ' + l.visitas + ' visitas' : ''}</span>` : '<span style="color:var(--dim);">—</span>'}</td>
           <td data-l="Diferencia" style="text-align:right;color:${d === null ? 'var(--dim)' : Math.abs(d) < 1 ? 'var(--green)' : '#c8953a'};">${d === null ? '—' : (d > 0 ? '+' : '') + esc(fmtMoney(d))}</td></tr>`; }).join('')}
       </tbody></table>
       <div class="z-cfg" style="margin-top:16px;">
-        <div class="field"><label>Registrar pago de Urufitness · mes</label><input type="month" id="plLiqM" value="${esc(M)}"></div>
+        <div class="field"><label>Registrar pago de Urufitness · mes de visitas</label><input type="month" id="plLiqM" value="${esc(M)}"></div>
         <div class="field"><label>Fecha del crédito en el banco</label><input type="date" id="plLiqF" value="${esc(L?.fecha || '')}"></div>
         <div class="field"><label>Monto $</label><input type="number" min="0" step="1" id="plLiqA" value="${L ? L.monto : ''}"></div>
         <div class="field"><label>Visitas que liquidó</label><input type="number" min="0" step="1" id="plLiqV" value="${L?.visitas || ''}"></div>
         <div class="field"><button class="btn-sm" onclick="_g.savePlLiq()">Guardar pago</button></div>
       </div>
-      <div style="font-size:11px;color:var(--dim);margin-top:8px;">El pago de Urufitness también se registra solo desde la conciliación (línea URUFITNESS). Con ese pago se arma su comprobante en Facturación.</div>`;
+      <div style="font-size:11px;color:var(--dim);margin-top:8px;">El pago de Urufitness también entra solo con la conciliación (línea URUFITNESS). Con ese pago se arma su comprobante en Facturación.</div>`;
     document.getElementById('plCfg').innerHTML = `
       <div class="z-cfg">
         <div class="field"><label>$ por visita</label><input type="number" min="0" step="1" id="plPrice" value="${cfg.price_per_visit}"></div>
@@ -5184,6 +5266,63 @@ html{scroll-behavior:smooth;}
         <div class="field"><label>Comprobante Zeta</label><input type="number" id="plComp" value="${cfg.zeta_comprobante || 703}"></div>
         <div class="field"><button class="btn-sm" onclick="_g.savePlCfg()">Guardar</button></div>
       </div>`;
+  }
+  /* Importa el "Reporte de visitas" de Urufitness: fecha, nombre, apellido, cedula, centro, origen */
+  async function plImport(input) {
+    const f = input.files && input.files[0]; if (!f) return; input.value = '';
+    try {
+      const XLSX = await loadSheetJS();
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+      const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' });
+      const N = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+      const hi = aoa.findIndex(r => r.some(c => ['cedula','ci','documento'].includes(N(c))) && r.some(c => N(c) === 'fecha'));
+      if (hi < 0) { showToast('No es un reporte de visitas', 'Faltan las columnas fecha y cedula'); return; }
+      const H = aoa[hi].map(N), col = (...n) => H.findIndex(h => n.includes(h));
+      const cF = col('fecha'), cN = col('nombre'), cA = col('apellido'), cC = col('cedula','ci','documento'), cCe = col('centro'), cO = col('origen');
+      const rows = [], bad = [];
+      aoa.slice(hi + 1).forEach((r, i) => {
+        const ci = ciDigits(r[cC]); let raw = r[cF];
+        if (!ci || raw === '' || raw == null) return;
+        let d;
+        if (typeof raw === 'number') d = new Date(Math.round((raw - 25569) * 864e5) + 3 * 3600e3); // serial Excel en hora de Montevideo
+        else d = new Date(String(raw).trim().replace(' ', 'T'));
+        if (isNaN(d)) { bad.push(hi + i + 2); return; }
+        if (cCe >= 0 && r[cCe] && !/grind/i.test(String(r[cCe]))) return;
+        const iso = d.toISOString();
+        rows.push({ visitedAt: iso, date: mvdDate(iso), ci, name: titleCase([r[cN], cA >= 0 ? r[cA] : ''].filter(Boolean).join(' ')), center: cCe >= 0 ? String(r[cCe]).trim() : '', origin: cO >= 0 ? String(r[cO]).trim() : '' });
+      });
+      if (!rows.length) { showToast('El reporte no tiene visitas', f.name); return; }
+      const added = await window._sb.importPLVisits(rows, f.name);
+      const ms = [...new Set(rows.map(r => r.date.slice(0,7)))].sort();
+      showToast('Reporte de visitas importado', `${added} visitas nuevas · ${rows.length - added} ya estaban · ${ms.map(mesAnio).join(', ')}${bad.length ? ` · ${bad.length} filas con fecha inválida` : ''}`);
+      document.getElementById('plMonth').value = ms[ms.length - 1];
+      await loadPaseLibre();
+    } catch (e) { showToast('No se pudo importar', String(e) + (/pase_libre_visits/.test(String(e)) ? ' · ¿corriste la migración v14?' : '')); }
+  }
+  /* Alta directa de quien vino por Urufitness: sin contrato, sin plan, con etiqueta Pase Libre */
+  async function plCreate(r) {
+    const pass = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+    await window._sb.adminCreateUser({ email: `pl${r.ci}@paselibre.grind.uy`, password: pass, name: r.name, ci: r.ci, plan: '—', priority: false, oneOnOne: false, paseLibre: true });
+  }
+  async function plRegister(ci) {
+    const r = plData?.list.find(x => x.ci === ci); if (!r) return;
+    if (!confirm(`Registrar a ${r.name} (CI ${r.ci}) como socio Pase Libre, sin plan ni contrato?`)) return;
+    try { await plCreate(r); await refreshData(); showToast('Socio Pase Libre registrado', r.name); await loadPaseLibre(); }
+    catch (e) { showToast('No se pudo registrar', String(e)); }
+  }
+  async function plRegisterAll() {
+    const miss = (plData?.list || []).filter(r => !r.u); if (!miss.length) return;
+    if (!confirm(`Registrar ${miss.length} persona${miss.length === 1 ? '' : 's'} como socios Pase Libre, sin plan ni contrato?\n\n${miss.map(r => r.name + ' · CI ' + r.ci).join('\n')}`)) return;
+    const fails = [];
+    for (const r of miss) { try { await plCreate(r); } catch (e) { fails.push(r.name + ': ' + e); } }
+    await refreshData(); await loadPaseLibre();
+    showToast(fails.length ? 'Algunos no se registraron' : 'Socios Pase Libre registrados', fails.length ? fails.join(' · ') : `${miss.length} altas`);
+  }
+  async function plMarkTag(id) {
+    const u = users.find(x => x.id === id); if (!u) return;
+    try { await window._sb.adminUpdateUser({ userId: u.id, name: u.name, ci: u.ci, plan: u.plan || '—', priority: !!u.priority, active: true, oneOnOne: !!u.oneOnOne, paseLibre: true });
+      await refreshData(); showToast('Etiqueta Pase Libre agregada', u.name); await loadPaseLibre(); }
+    catch (e) { showToast('No se pudo actualizar', String(e)); }
   }
   async function savePlCfg() {
     const v = id => document.getElementById(id).value;
@@ -5203,19 +5342,141 @@ html{scroll-behavior:smooth;}
     try {
       const XLSX = await loadSheetJS(), cfg = urufCfg();
       const wb = XLSX.utils.book_new();
-      const res = plData.list.map(r => ({ 'Socio': r.name, 'CI': (users.find(u => u.id === r.userId) || {}).ci || '', 'Presentes': r.present, 'Reservas sin marcar': r.open, 'Ausentes': r.absent,
-        'Visitas que se facturan': r.billable, 'Importe': r.amount }));
-      res.push({ 'Socio': 'TOTAL', 'Presentes': plData.present, 'Reservas sin marcar': plData.open, 'Visitas que se facturan': plData.billable, 'Importe': plData.amount });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(res), 'Resumen ' + plData.M);
-      const det = plData.bookings.filter(b => plData.list.some(r => r.userId === b.userId)).sort((a, b) => a.classDate.localeCompare(b.classDate)).map(b => {
-        const c = (classes || []).find(x => x.id === b.classId) || {};
-        return { 'Fecha': ser(b.classDate), 'Clase': [c.actividad, c.horario].filter(Boolean).join(' '), 'Socio': (users.find(u => u.id === b.userId) || {}).name || b.name,
-          'Estado': b.status === 'present' ? 'Presente' : b.status === 'absent' ? 'Ausente' : 'Sin marcar' }; });
+      const res = plData.list.map(r => ({ 'Persona': r.u ? r.u.name : r.name, 'CI': r.ci, 'En el sistema': !r.u ? 'No' : r.u.paseLibre ? 'Sí, Pase Libre' : 'Sí, sin etiqueta',
+        'Visitas': r.visits, 'Última visita': ser(r.last), 'Se cobran': r.billable, 'Importe': r.amount }));
+      res.push({ 'Persona': 'TOTAL', 'Visitas': plData.visits, 'Se cobran': plData.billable, 'Importe': plData.amount });
+      const ws1 = XLSX.utils.json_to_sheet(res); for (let r = 2; r <= res.length; r++) if (ws1['E' + r]) ws1['E' + r].z = 'dd/mm/yyyy';
+      XLSX.utils.book_append_sheet(wb, ws1, 'Resumen ' + plData.M);
+      const det = (plAll || []).filter(v => v.date.slice(0,7) === plData.M).map(v => ({ 'Fecha': ser(v.date),
+        'Hora': new Date(v.visitedAt).toLocaleTimeString('es-UY', { timeZone: 'America/Montevideo', hour: '2-digit', minute: '2-digit' }), 'Persona': titleCase(v.name), 'CI': v.ci, 'Origen': v.origin }));
       const ws2 = XLSX.utils.json_to_sheet(det); for (let r = 2; r <= det.length + 1; r++) if (ws2['A' + r]) ws2['A' + r].z = 'dd/mm/yyyy';
       XLSX.utils.book_append_sheet(wb, ws2, 'Visitas');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Precio por visita', cfg.price_per_visit], ['Tope por socio al mes', cfg.max_visits]]), 'Regla');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Precio por visita', cfg.price_per_visit], ['Tope por socio al mes', cfg.max_visits], ['Datos hasta', plLast || '']]), 'Regla');
       XLSX.writeFile(wb, `GRIND_PaseLibre_Urufitness_${plData.M}.xlsx`);
     } catch (e) { showToast('No se pudo exportar', String(e)); }
+  }
+
+  /* ══ PREVISIÓN DE INGRESOS ═════════════════════════════════════════ */
+  let pvOffset = 1, pvData = null;
+  const prevCfg = () => Object.assign({ debit_day: 12, lag_days: 20, commission_pct: 6.1, approval_pct: 90, uruf_pay_day: 5 }, appSettings?.prevision || {});
+  function addMonthsK(k, n) { let [y, m] = k.split('-').map(Number); m += n; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return y + '-' + String(m).padStart(2,'0'); }
+  const dayIn = (k, d) => k + '-' + String(Math.min(d, Number(lastDayOfMonth(k + '-01').slice(8)))).padStart(2,'0');
+  async function openPrevision(off) {
+    if (off !== undefined) pvOffset = off;
+    const hero = document.getElementById('pvHero'); if (!hero) return;
+    hero.innerHTML = '<div style="font-size:12px;color:var(--dim);">Calculando…</div>';
+    await loadAppSettings(true);
+    if (!promosLoaded) await loadPromos();
+    const cur = todayIso().slice(0,7), T = addMonthsK(cur, pvOffset), P = addMonthsK(T, -1);
+    let pays, batches, vis, sales, books;
+    try {
+      [pays, batches, vis, sales, books] = await Promise.all([window._sb.loadPayments(), window._sb.loadDebitBatches(),
+        window._sb.loadPLVisits(addMonthsK(cur, -3) + '-01', null),
+        window._sb.loadSales(addMonthsK(cur, -3) + '-01', lastDayOfMonth(addMonthsK(cur, -1) + '-01')), window._sb.loadCouponBooks()]);
+    } catch (e) { hero.innerHTML = `<div class="mand-alert">No se pudo leer el sistema: ${esc(String(e))}</div>`; return; }
+    const C = prevCfg(), U = urufCfg(), today = todayIso(), items = [];
+    const net = g => Math.round(g * (1 - C.commission_pct / 100));
+    const paid = new Set(pays.map(p => p.profileId + '|' + p.period));
+    const members = users.filter(u => u.role !== 'admin' && u.active && !u.paseLibre);
+    const covers = (u, k) => { const st = (u.contractStart || altaIso(u) || '').slice(0,7); return (!st || st <= k) && (!u.contractEnd || u.contractEnd.slice(0,7) >= k); };
+    // 1) Débito automático: entra lag_days después de la fecha de cobro
+    batches.forEach(b => {
+      const inD = isoShift(b.chargeDate, C.lag_days); if (inD.slice(0,7) !== T) return;
+      const ap = b.items.filter(i => i.result === 'Aprobado').reduce((x, i) => x + i.amount, 0);
+      const pe = b.items.filter(i => i.result === 'Pendiente').reduce((x, i) => x + i.amount, 0);
+      if (ap) items.push({ date: inD, kind: 'Débito automático', label: `Lote cobrado el ${fmtIsoDate(b.chargeDate)} · ${b.items.filter(i => i.result === 'Aprobado').length} aprobados`, gross: ap, net: net(ap), conf: true });
+      if (pe) items.push({ date: inD, kind: 'Débito automático', label: `Lote cobrado el ${fmtIsoDate(b.chargeDate)} · ${b.items.filter(i => i.result === 'Pendiente').length} sin resultado (se estima ${C.approval_pct}% aprobado)`, gross: Math.round(pe * C.approval_pct / 100), net: net(pe * C.approval_pct / 100), conf: false });
+    });
+    for (let i = -2; i <= 0; i++) {
+      const m = addMonthsK(T, i), ch = dayIn(m, C.debit_day), inD = isoShift(ch, C.lag_days);
+      if (inD.slice(0,7) !== T || batches.some(b => b.chargeDate.slice(0,7) === m)) continue;
+      const deb = members.filter(u => u.paymentMethod === 'Débito Aut' && u.mandateActive && covers(u, m) && (promoOf(u.plan) ? promoDue(u, m, pays) > 0 : PLAN_PRICES[u.plan] && !paid.has(u.id + '|' + m)));
+      const g = deb.reduce((x, u) => x + (promoOf(u.plan) ? promoDue(u, m, pays) : PLAN_PRICES[u.plan]), 0) * C.approval_pct / 100;
+      if (deb.length) items.push({ date: inD, kind: 'Débito automático', label: `Lote de ${mesAnio(m)} (a cobrar ~${fmtIsoDate(ch)}) · ${deb.length} socio${deb.length===1?'':'s'} con mandato, ${C.approval_pct}% aprobado`, gross: Math.round(g), net: net(g), conf: false });
+    }
+    // 2) Pase Libre: Urufitness paga en T las visitas de P
+    const liq = urufLiq()[P], visMax = (vis || []).reduce((m, v) => v.date > m ? v.date : m, '');
+    let plInfo = '';
+    if (liq && (liq.fecha || '').slice(0,7) === T) items.push({ date: liq.fecha, kind: 'Pase Libre', label: `Urufitness pagó las visitas de ${mesAnio(P)}`, gross: liq.monto, net: liq.monto, conf: true });
+    else if (!liq) {
+      const c = plCalcV(vis || [], P), endP = lastDayOfMonth(P + '-01');
+      let amt = c.amount, est = false;
+      if (visMax && visMax < endP && visMax.slice(0,7) === P) { const dd = Number(visMax.slice(8)), tot = Number(endP.slice(8)); amt = Math.round(c.amount * tot / dd); est = true; plInfo = `${c.visits} visitas hasta el ${fmtIsoDate(visMax)}, proyectado al mes completo`; }
+      else if (!visMax || visMax < P + '-01') { plInfo = vis === null ? 'falta la migración v14' : `no hay visitas importadas de ${mesAnio(P)}`; amt = 0; }
+      else plInfo = `${c.visits} visitas de ${mesAnio(P)} (${c.billable} se cobran)`;
+      if (amt) items.push({ date: dayIn(T, U.pay_day || C.uruf_pay_day), kind: 'Pase Libre', label: `Urufitness, visitas de ${mesAnio(P)} · ${plInfo}`, gross: amt, net: amt, conf: !est && visMax >= endP });
+    }
+    // 3) Cuotas por transferencia, efectivo o POS del mes T
+    const byMedio = {}; let yaCob = 0, yaN = 0, promoN = 0;
+    members.filter(u => covers(u, T) && !(u.paymentMethod === 'Débito Aut' && u.mandateActive)).forEach(u => {
+      if (paid.has(u.id + '|' + T)) { const p = pays.find(x => x.profileId === u.id && x.period === T); yaCob += p ? p.amount : 0; yaN++; return; }
+      const pr = promoOf(u.plan); if (pr) { promoN++; return; }
+      const price = PLAN_PRICES[u.plan]; if (!price) return;
+      const md = u.paymentMethod === 'Débito Aut' ? 'Débito sin mandato' : (u.paymentMethod || 'Sin forma de pago');
+      (byMedio[md] = byMedio[md] || { n: 0, g: 0 }).n++; byMedio[md].g += price;
+    });
+    Object.entries(byMedio).forEach(([md, v]) => items.push({ date: dayIn(T, 10), kind: 'Cuotas', label: `Cuotas de ${mesAnio(T)} · ${v.n} socio${v.n===1?'':'s'} por ${md.toLowerCase()} (si pagan todos)`, gross: v.g, net: md === 'POS' ? net(v.g) : v.g, conf: false, range: `01 al ${dayIn(T, 10).slice(8)}/${T.slice(5)}` }));
+    if (T === cur && yaCob) items.push({ date: today, kind: 'Cuotas', label: `Cuotas de ${mesAnio(T)} ya cobradas (${yaN} socio${yaN===1?'':'s'})`, gross: yaCob, net: yaCob, conf: true, done: true });
+    // 4) Ventas y particulares: promedio de los últimos 3 meses cerrados
+    const m3 = [1, 2, 3].map(i => addMonthsK(cur, -i));
+    const vTot = (sales || []).filter(x => m3.includes((isoOfTs(x.soldAt) || '').slice(0,7))).reduce((a, x) => a + x.total, 0);
+    const bTot = (books || []).filter(x => m3.includes((x.purchasedAt || '').slice(0,7))).reduce((a, x) => a + x.price, 0);
+    if (vTot) items.push({ date: lastDayOfMonth(T + '-01'), kind: 'Ventas', label: `Productos y Day Pass · promedio de ${m3.slice().reverse().map(k => MESES[+k.slice(5)-1].slice(0,3)).join(', ')}`, gross: Math.round(vTot / 3), net: Math.round(vTot / 3), conf: false, range: 'durante el mes' });
+    if (bTot) items.push({ date: lastDayOfMonth(T + '-01'), kind: 'Particulares', label: `Cuponeras 1:1 · promedio de los últimos 3 meses`, gross: Math.round(bTot / 3), net: Math.round(bTot / 3), conf: false, range: 'durante el mes' });
+    // Atrasado (no suma)
+    const ctrl = ctrlCfg(), debts = computeDebts(pays, batches, ctrl.since || '2026-09', (ctrl.until || today).slice(0,7));
+    pvData = { T, P, items: items.sort((a, b) => a.date.localeCompare(b.date)), C, plInfo, visMax, ctrl, debtsAmt: debts.reduce((x, d) => x + d.amount, 0), debtsN: debts.filter(d => d.owed.length).length, promoN };
+    renderPrevision();
+  }
+  function renderPrevision() {
+    const { T, items, C, visMax, ctrl, debtsAmt, debtsN, promoN } = pvData;
+    const tot = a => a.reduce((x, i) => x + i.net, 0), all = tot(items), conf = tot(items.filter(i => i.conf));
+    const by = k => tot(items.filter(i => i.kind === k));
+    const kinds = [['Débito automático', '#f0f0f0'], ['Cuotas', '#C8211E'], ['Pase Libre', '#c8953a'], ['Ventas', '#8a8a8a'], ['Particulares', '#5a5a5a']];
+    const [y, m] = T.split('-').map(Number), mesTxt = MESES[m-1].charAt(0).toUpperCase() + MESES[m-1].slice(1) + ' ' + y;
+    document.getElementById('pvHero').innerHTML = `
+      <div class="pv-lbl">Previsión de ingreso de dinero</div>
+      <div class="pv-month">${esc(mesTxt)}</div>
+      <div class="pv-total">${esc(fmtMoney(all))}</div>
+      <div class="pv-range">${esc(fmtMoney(conf))} ya confirmados · ${esc(fmtMoney(all - conf))} estimados</div>
+      <div class="pv-bar">${kinds.map(([k, c]) => by(k) > 0 ? `<span style="width:${(by(k) / all * 100).toFixed(1)}%;background:${c};" title="${esc(k)} ${esc(fmtMoney(by(k)))}"></span>` : '').join('')}</div>
+      <div class="pv-sub">Mirado al ${esc(fmtIsoDate(todayIso()))} · banco conciliado hasta ${ctrl.until ? esc(fmtIsoDate(ctrl.until)) : '—'} · visitas de Pase Libre hasta ${visMax ? esc(fmtIsoDate(visMax)) : '—'}.
+        Es plata que entra al banco en ${esc(MESES[m-1])}, neta de la comisión de Getnet.</div>`;
+    const tabs = [[0, 'Este mes'], [1, 'Mes que viene'], [2, 'En dos meses']];
+    document.getElementById('pvTabs').innerHTML = tabs.map(([o, t]) => `<button class="${o === pvOffset ? 'on' : ''}" onclick="_g.openPrevision(${o})">${t}</button>`).join('');
+    document.getElementById('pvSum').innerHTML = kinds.map(([k, c]) =>
+      `<div><div class="m-lbl"><span style="display:inline-block;width:8px;height:8px;background:${c};margin-right:6px;"></span>${k}</div><div class="m-val">${esc(fmtMoney(by(k)))}</div></div>`).join('');
+    document.getElementById('pvList').innerHTML = items.length ? `
+      <table class="d-table k-table est-t"><thead><tr><th>Cuándo entra</th><th>Qué es</th><th style="text-align:right;">Bruto</th><th style="text-align:right;">Entra al banco</th><th></th></tr></thead><tbody>
+      ${items.map(i => `<tr style="${i.done ? 'opacity:.6;' : ''}"><td class="tdn" style="white-space:nowrap;">${i.done ? 'Ya entró' : esc(i.range || ('~' + fmtIsoDate(i.date)))}</td>
+        <td data-l="Qué es" style="font-size:12px;"><b style="color:var(--paper);">${esc(i.kind)}</b> · <span style="color:var(--ash);">${esc(i.label)}</span></td>
+        <td data-l="Bruto" style="text-align:right;white-space:nowrap;color:var(--dim);">${esc(fmtMoney(i.gross))}</td>
+        <td data-l="Entra" style="text-align:right;white-space:nowrap;font-weight:700;">${esc(fmtMoney(i.net))}</td>
+        <td data-l="Estado"><span class="c-tag ${i.conf ? 'ok' : 'warn'}">${i.conf ? 'Confirmado' : 'Estimado'}</span></td></tr>`).join('')}
+      <tr style="font-weight:700;"><td>Total</td><td></td><td style="text-align:right;">${esc(fmtMoney(items.reduce((x, i) => x + i.gross, 0)))}</td><td style="text-align:right;">${esc(fmtMoney(all))}</td><td></td></tr>
+      </tbody></table>` : '<div style="font-size:12px;color:var(--dim);">Sin ingresos previstos para este mes.</div>';
+    document.getElementById('pvHow').innerHTML = `
+      <div style="font-size:12px;color:var(--ash);line-height:1.8;">
+        • <b>Débito automático:</b> la plata entra ${C.lag_days} días después de la fecha de cobro del lote, menos ${C.commission_pct}% de comisión de Getnet. Los lotes que todavía no se generaron se estiman con los socios con mandato, cobrados el día ${C.debit_day}, con ${C.approval_pct}% de aprobación.<br>
+        • <b>Pase Libre:</b> Urufitness paga a principio de mes las visitas del mes anterior (reporte de visitas importado). Si el mes no terminó, se proyecta al mes completo.<br>
+        • <b>Cuotas:</b> socios activos que pagan por transferencia, efectivo o POS, al precio de su plan, si pagan todos.${promoN ? ` No incluye ${promoN} socios con plan promocional.` : ''}<br>
+        • <b>Ventas y particulares:</b> promedio de los últimos 3 meses.<br>
+        • <b>No suma:</b> lo atrasado de Estado de cobranza${debtsAmt ? `, que son ${esc(fmtMoney(debtsAmt))} de ${debtsN} socios. Si se cobra, es plata extra` : ''}.
+      </div>
+      <div class="z-cfg" style="margin-top:16px;">
+        <div class="field"><label>Día de cobro del débito</label><input type="number" min="1" max="28" id="pvDay" value="${C.debit_day}"></div>
+        <div class="field"><label>Días hasta que entra al banco</label><input type="number" min="0" max="60" id="pvLag" value="${C.lag_days}"></div>
+        <div class="field"><label>Comisión Getnet %</label><input type="number" min="0" max="30" step="0.1" id="pvCom" value="${C.commission_pct}"></div>
+        <div class="field"><label>Aprobación del débito %</label><input type="number" min="0" max="100" id="pvApr" value="${C.approval_pct}"></div>
+        <div class="field"><label>Día que paga Urufitness</label><input type="number" min="1" max="28" id="pvUru" value="${C.uruf_pay_day}"></div>
+        <div class="field"><button class="btn-sm" onclick="_g.savePrevCfg()">Guardar</button></div>
+      </div>`;
+  }
+  async function savePrevCfg() {
+    const v = id => Number(document.getElementById(id).value);
+    const val = { debit_day: v('pvDay') || 12, lag_days: v('pvLag'), commission_pct: v('pvCom'), approval_pct: v('pvApr'), uruf_pay_day: v('pvUru') || 5 };
+    try { await window._sb.saveSetting('prevision', val, meName()); showToast('Configuración guardada', 'Previsión'); await openPrevision(); }
+    catch (e) { showToast('No se pudo guardar', String(e) + ' · ¿corriste la migración v13?'); }
   }
 
   /* ══ FACTURACIÓN: Excel de comprobantes para Zeta ══════════════════ */
@@ -5224,7 +5485,7 @@ html{scroll-behavior:smooth;}
   const ZETA_NAME = { 'CUOTA-ELITE': 'Cuota Elite', 'CUOTA-PLUS': 'Cuota Plus', 'CUOTA-FLEX': 'Cuota Flex' };
   function zetaCuotaArt(u, p) {
     const pr = u ? promoOf(u.plan) || promos.find(x => u.promo === x.code && (p.note || '').includes(x.name)) : null;
-    if (pr && (Math.abs(p.amount * pr.months - pr.price) < 1 || (p.note || '').includes(pr.name))) return { art: pr.zetaArticle || 'CUOTA-FLEX', name: pr.name };
+    if (pr && (promoOf(u.plan) === pr || Math.abs(p.amount * pr.months - pr.price) < 1 || (p.note || '').includes(pr.name))) return { art: pr.zetaArticle || 'CUOTA-FLEX', name: pr.name };
     const byAmt = { 2560: 'CUOTA-ELITE', 2880: 'CUOTA-PLUS', 3200: 'CUOTA-FLEX', 1600: 'CUOTA-FLEX' }[Math.round(p.amount)];
     const art = byAmt || ZETA_ART[u?.plan] || 'CUOTA-FLEX';
     return { art, name: ZETA_NAME[art] || 'Cuota', warn: byAmt ? '' : `monto ${fmtMoney(p.amount)} no coincide con un plan: se factura como ${ZETA_NAME[art] || art}` };
@@ -5868,7 +6129,8 @@ html{scroll-behavior:smooth;}
     confirmCancelBooking, handleBookingConfirm,
     bookingWindowOpen, bookingOpenTimeStr, getDaysUntilClass,
     openZetaView, loadZetaMonth, zetaToggle, exportZetaExcel, saveZetaCfg,
-    openPaseLibre, loadPaseLibre, exportPaseLibre, savePlCfg, savePlLiq,
+    openPaseLibre, loadPaseLibre, exportPaseLibre, savePlCfg, savePlLiq, plImport, plRegister, plRegisterAll, plMarkTag,
+    openPrevision, savePrevCfg,
     openEstadoView, saveEstNote, saveControlUntil, exportEstado,
   };
 
